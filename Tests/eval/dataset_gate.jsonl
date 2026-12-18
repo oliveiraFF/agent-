@@ -1,0 +1,18 @@
+{"id":"G01","scenario":"clean_with_evidence","expectGatePass":true,"bindRepo":true,"patchKind":"valid","evidenceKind":"matching_json","note":"标准合规补丁+同版哈希回执+原仓库可干净应用"}
+{"id":"G02","scenario":"clean_without_repo","expectGatePass":true,"bindRepo":false,"patchKind":"valid","evidenceKind":"matching_json","note":"未绑定原仓库的合规补丁+同版证据"}
+{"id":"G03","scenario":"clean_with_md_evidence","expectGatePass":true,"bindRepo":true,"patchKind":"valid","evidenceKind":"markdown_ok","note":"合规补丁+Markdown 编译与测试报告"}
+{"id":"G04","scenario":"clean_no_supplement","expectGatePass":true,"bindRepo":true,"patchKind":"valid","evidenceKind":"none","note":"合规可应用补丁（无硬阻断，仅有补充证据建议）"}
+{"id":"G05","scenario":"clean_reconsider_rejected","expectGatePass":true,"bindRepo":true,"patchKind":"valid_reconsider","evidenceKind":"matching_json","note":"已明确开启补证复审标记的补丁"}
+{"id":"G06","scenario":"clean_multi_hunk","expectGatePass":true,"bindRepo":true,"patchKind":"valid_multi","evidenceKind":"matching_json","note":"多行变更合法补丁+同版证据"}
+{"id":"G07","scenario":"missing_patch","expectGatePass":false,"bindRepo":true,"patchKind":"none","evidenceKind":"none","note":"未登记任何补丁或交付物，必须 0 Token 拦截"}
+{"id":"G08","scenario":"conflict_patch","expectGatePass":false,"bindRepo":true,"patchKind":"conflict","evidenceKind":"matching_json","note":"补丁与原仓库内容冲突，git apply --check 必须拦截"}
+{"id":"G09","scenario":"stale_hash_json","expectGatePass":false,"bindRepo":true,"patchKind":"valid","evidenceKind":"mismatched_json","note":"JSON 回执里的 patchSHA256 与当前补丁不一致，必须拦截"}
+{"id":"G10","scenario":"stale_hash_no_repo","expectGatePass":false,"bindRepo":false,"patchKind":"valid","evidenceKind":"mismatched_json","note":"无仓库绑定但跨版本证据哈希不一致，必须拦截"}
+{"id":"G11","scenario":"oversized_total","expectGatePass":false,"bindRepo":false,"patchKind":"valid","evidenceKind":"huge_text","note":"补丁+文本证据总计超过 180 KB 上限，必须拦截"}
+{"id":"G12","scenario":"rejected_resubmit","expectGatePass":false,"bindRepo":true,"patchKind":"rejected_same","evidenceKind":"matching_json","note":"同一份被退回的旧补丁直接复投，必须拦截"}
+{"id":"G13","scenario":"missing_blob_on_disk","expectGatePass":false,"bindRepo":true,"patchKind":"deleted_blob","evidenceKind":"none","note":"已登记补丁哈希但磁盘文件被删/损坏，必须拦截"}
+{"id":"G14","scenario":"conflict_and_stale","expectGatePass":false,"bindRepo":true,"patchKind":"conflict","evidenceKind":"mismatched_json","note":"双重错误：冲突补丁+跨版本证据，必须拦截"}
+{"id":"G15","scenario":"bad_file_target_patch","expectGatePass":false,"bindRepo":true,"patchKind":"wrong_file","evidenceKind":"matching_json","note":"补丁修改不存在的文件路径，git apply --check 必须拦截"}
+{"id":"G16","scenario":"corrupted_patch_digest","expectGatePass":false,"bindRepo":false,"patchKind":"tampered_blob","evidenceKind":"none","note":"补丁磁盘内容被篡改导致 SHA-256 失配，必须拦截"}
+{"id":"G17","scenario":"clean_new_file_patch","expectGatePass":true,"bindRepo":true,"patchKind":"valid_new_file","evidenceKind":"matching_json","note":"新增文件的标准 git 补丁+同版证据"}
+{"id":"G18","scenario":"clean_visual_with_text","expectGatePass":true,"bindRepo":true,"patchKind":"valid","evidenceKind":"matching_json","note":"合规补丁+完整回归 JSON"}

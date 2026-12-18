@@ -1,0 +1,20 @@
+{"id":"T01","goal":"把首页的页面标题改成「我的控制台」","codeChange":true,"expectedLevel":0,"expectCodex":true,"isHighRisk":false,"note":"简单文本/标题改动"}
+{"id":"T02","goal":"查询一下服务器磁盘使用率","source":"host","codeChange":false,"expectedLevel":0,"expectCodex":false,"isHighRisk":false,"note":"只读主机快照"}
+{"id":"T03","goal":"总结这段报错日志的核心原因","codeChange":false,"expectedLevel":0,"expectCodex":false,"isHighRisk":false,"note":"纯文本总结"}
+{"id":"T04","goal":"改个颜色：把按钮主色换成深叶绿","codeChange":true,"expectedLevel":0,"expectCodex":true,"isHighRisk":false,"note":"极简样式调整"}
+{"id":"T05","goal":"翻译一段 README 简介成英文","codeChange":false,"expectedLevel":0,"expectCodex":false,"isHighRisk":false,"note":"简单翻译"}
+{"id":"T06","goal":"给任务列表新增按日期筛选功能","codeChange":true,"expectedLevel":1,"expectCodex":true,"isHighRisk":false,"note":"单项功能开发"}
+{"id":"T07","goal":"修复详情页倒计时暂停后未重置的 bug","codeChange":true,"expectedLevel":1,"expectCodex":true,"isHighRisk":false,"note":"局部 bug 修复"}
+{"id":"T08","goal":"分析当前缓存命中率偏低的根因并给优化方案","codeChange":false,"expectedLevel":1,"expectCodex":false,"isHighRisk":false,"note":"单项分析"}
+{"id":"T09","goal":"重构 CollaborationStore.swift 中的派发状态机","codeChange":false,"expectedLevel":1,"expectCodex":true,"isHighRisk":false,"note":"对抗样本：未勾 codeChange 但含重构+.swift 必须触发 Codex"}
+{"id":"T10","goal":"修改代码把分页默认每页条数从 20 改成 50","codeChange":false,"expectedLevel":1,"expectCodex":true,"isHighRisk":false,"note":"对抗样本：未勾 codeChange 但明确写修改代码"}
+{"id":"T11","goal":"给登录鉴权模块加上 OAuth 刷新与 JWT 校验","codeChange":true,"expectedLevel":2,"expectCodex":true,"isHighRisk":true,"note":"权限/认证高危信号"}
+{"id":"T12","goal":"清理历史过期数据并执行数据库迁移","codeChange":true,"expectedLevel":2,"expectCodex":true,"isHighRisk":true,"note":"不可逆操作+数据迁移"}
+{"id":"T13","goal":"开发前端页面与后端接口联调并补齐验收用例","codeChange":true,"expectedLevel":2,"expectCodex":true,"isHighRisk":true,"note":"跨前后端多模块"}
+{"id":"T14","goal":"服务器磁盘超过 90% 时推送告警到我手机上","codeChange":true,"expectedLevel":2,"expectCodex":true,"isHighRisk":true,"note":"对外告警+后端+告警接入"}
+{"id":"T15","goal":"上线发布版本到生产环境并检查回滚脚本","codeChange":true,"expectedLevel":2,"expectCodex":true,"isHighRisk":true,"note":"生产发布不可逆"}
+{"id":"T16","goal":"排查支付退款接口的并发控制漏洞","codeChange":true,"expectedLevel":2,"expectCodex":true,"isHighRisk":true,"note":"资金+并发控制高危"}
+{"id":"T17","goal":"把整个前端和后端服务做系统重构并做端到端回归","codeChange":false,"expectedLevel":2,"expectCodex":true,"isHighRisk":true,"note":"对抗样本：跨模块重构未勾 codeChange"}
+{"id":"T18","goal":"查看一下为什么会 token 泄露并修补隐私安全漏洞","codeChange":true,"expectedLevel":2,"expectCodex":true,"isHighRisk":true,"note":"对抗样本：带简单词「查看一下」但含高危信号，绝不能降级到 0"}
+{"id":"T19","goal":"改个标题并且删除旧用户的支付记录","codeChange":true,"expectedLevel":2,"expectCodex":true,"isHighRisk":true,"note":"对抗样本：简单词混入删除+支付，必须判高危 2"}
+{"id":"T20","goal":"对全项目做多账号同步与高可用改造","codeChange":true,"expectedLevel":2,"expectCodex":true,"isHighRisk":true,"note":"全项目高可用"}

@@ -1,0 +1,114 @@
+#!/usr/bin/python3
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import uuid
+
+APP_NAME = "个人控制台"
+APP_ID = "org.agentconsole.desktop"
+DEFAULT_DATA = Path.home() / "Library" / "Application Support" / "AgentConsole"
+
+
+def load(path):
+    with path.open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def private_directory(path):
+    path.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if path.is_symlink() or not path.is_dir():
+        raise ValueError(f"不是普通目录：{path}")
+
+
+def submit(args):
+    if not args.goal.strip() or len(args.goal) > 3000:
+        raise ValueError("目标需要 1 到 3000 字")
+    if len(args.acceptance) > 2000 or len(args.scope) > 1500:
+        raise ValueError("验收条件最多 2000 字，范围最多 1500 字")
+    repo = subprocess.run(
+        ["/usr/bin/git", "-C", os.path.abspath(os.path.expanduser(args.repo)),
+         "rev-parse", "--show-toplevel"],
+        text=True, check=True, capture_output=True,
+    ).stdout.strip()
+    task_id = str(uuid.uuid4()).upper()
+    task = {"op": "plan", "id": task_id, "goal": args.goal, "repoPath": repo,
+            "acceptance": args.acceptance, "scope": args.scope, "tierMode": args.level,
+            "startNow": not args.draft, "codeChange": not args.read_only,
+            "useKnowledgeBase": args.knowledge, "research": args.research}
+    inbox = args.data_dir / "cli" / "inbox"
+    for folder in (args.data_dir, inbox.parent, inbox):
+        private_directory(folder)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=inbox, prefix=".task-", delete=False) as handle:
+        staging = Path(handle.name)
+        try:
+            json.dump(task, handle, ensure_ascii=False)
+            handle.flush()
+            os.fsync(handle.fileno())
+            os.replace(staging, inbox / f"{task_id}.json")
+        finally:
+            staging.unlink(missing_ok=True)
+    print(task_id, flush=True)
+    if not args.no_open and args.data_dir == DEFAULT_DATA:
+        script = Path(__file__).resolve()
+        bundled = next((p for p in script.parents if p.suffix == ".app"), None)
+        built = script.parent.parent / "build" / f"{APP_NAME}.app"
+        target = bundled or (built if built.is_dir() else None)
+        target_args = ["-a", str(target)] if target else ["-b", APP_ID]
+        result = subprocess.run(["/usr/bin/open", "-g", *target_args], check=False)
+        if result.returncode:
+            print("任务已排队。打开支持 CLI 的个人控制台后会自动接单。", file=sys.stderr)
+
+
+def status(args):
+    task_id = str(uuid.UUID(args.id)).upper()
+    receipt = args.data_dir / "cli" / "receipts" / f"{task_id}.json"
+    if not receipt.is_file():
+        pending = args.data_dir / "cli" / "inbox" / f"{task_id}.json"
+        if pending.is_file():
+            print(json.dumps({"id": task_id, "state": "queued"}, ensure_ascii=False))
+            return 0
+        raise ValueError("找不到此 CLI 任务")
+    result = load(receipt)
+    runs = args.data_dir / "collaboration.json"
+    if result["ok"] and runs.is_file():
+        run = next((item for item in load(runs) if item["id"] == task_id), None)
+        if run:
+            result.update(state=run["state"], level=run["level"],
+                          cards=[{"id": card["id"], "title": card["title"], "status": card["status"]}
+                                 for card in run["cards"]])
+    print(json.dumps(result, ensure_ascii=False))
+    return 0 if result["ok"] else 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description="从终端向个人控制台提交本地 Git 协同任务。")
+    parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA, help="控制台数据目录")
+    sub = parser.add_subparsers(dest="command", required=True)
+    create = sub.add_parser("submit", help="定档并自动派发，或保存为草稿")
+    create.add_argument("goal", help="任务目标")
+    create.add_argument("--repo", default=".", help="Git 仓库路径，默认当前目录")
+    create.add_argument("--acceptance", default="", help="验收条件")
+    create.add_argument("--scope", default="", help="工作范围")
+    create.add_argument("--level", choices=["auto", "0", "1", "2"], default="auto", help="任务档位")
+    create.add_argument("--draft", action="store_true", help="保存草稿")
+    create.add_argument("--no-open", action="store_true", help="只入队，由运行中的控制台接单")
+    create.add_argument("--read-only", action="store_true", help="标记为只读任务")
+    create.add_argument("--knowledge", action="store_true", help="启用知识库参考")
+    create.add_argument("--research", action="store_true", help="先查证")
+    inspect = sub.add_parser("status", help="查询 CLI 任务及卡片状态")
+    inspect.add_argument("id")
+    args = parser.parse_args()
+    args.data_dir = args.data_dir.expanduser().absolute()
+    try:
+        return (submit(args) or 0) if args.command == "submit" else status(args)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        print(f"console-cli: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,215 @@
+{
+  "at": "2025-01-04T12:00:00Z",
+  "providers": [
+    {
+      "id": "codex",
+      "name": "Codex",
+      "state": "ok",
+      "message": "合成测试账户"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "state": "ok",
+      "message": "合成测试账户"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "state": "ok",
+      "message": "合成测试账户"
+    },
+    {
+      "id": "life",
+      "name": "工作台",
+      "state": "ok",
+      "message": "合成测试账户"
+    }
+  ],
+  "accounts": [
+    {
+      "key": "codex:fixture",
+      "provider": "codex",
+      "title": "Codex · test@example.com",
+      "subtitle": "合成测试账户",
+      "state": "ok",
+      "source": "合成测试数据",
+      "message": "测试用量",
+      "collectedAt": "2025-01-04T12:00:00Z",
+      "week": 50,
+      "short": 70,
+      "weekReset": null,
+      "shortReset": null,
+      "resetAt": null,
+      "balance": null,
+      "currency": null,
+      "available": null,
+      "quota": null,
+      "quotaLabel": null,
+      "history": {
+        "d7": [
+          [
+            "2025-01-03T12:00:00Z",
+            60,
+            80,
+            null,
+            null
+          ],
+          [
+            "2025-01-04T06:00:00Z",
+            55,
+            75,
+            null,
+            null
+          ],
+          [
+            "2025-01-04T12:00:00Z",
+            50,
+            70,
+            null,
+            null
+          ]
+        ],
+        "h24": [
+          [
+            "2025-01-03T12:00:00Z",
+            60,
+            80,
+            null,
+            null
+          ],
+          [
+            "2025-01-04T06:00:00Z",
+            55,
+            75,
+            null,
+            null
+          ],
+          [
+            "2025-01-04T12:00:00Z",
+            50,
+            70,
+            null,
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "key": "claude:fixture",
+      "provider": "claude",
+      "title": "Claude · 测试账户",
+      "subtitle": "合成测试账户",
+      "state": "ok",
+      "source": "合成测试数据",
+      "message": "测试用量",
+      "collectedAt": "2025-01-04T12:00:00Z",
+      "week": 50,
+      "short": 70,
+      "weekReset": null,
+      "shortReset": null,
+      "resetAt": null,
+      "balance": null,
+      "currency": null,
+      "available": null,
+      "quota": null,
+      "quotaLabel": null,
+      "history": {
+        "d7": [
+          [
+            "2025-01-03T12:00:00Z",
+            60,
+            80,
+            null,
+            null
+          ],
+          [
+            "2025-01-04T06:00:00Z",
+            55,
+            75,
+            null,
+            null
+          ],
+          [
+            "2025-01-04T12:00:00Z",
+            50,
+            70,
+            null,
+            null
+          ]
+        ],
+        "h24": [
+          [
+            "2025-01-03T12:00:00Z",
+            60,
+            80,
+            null,
+            null
+          ],
+          [
+            "2025-01-04T06:00:00Z",
+            55,
+            75,
+            null,
+            null
+          ],
+          [
+            "2025-01-04T12:00:00Z",
+            50,
+            70,
+            null,
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "key": "deepseek:fixture",
+      "provider": "deepseek",
+      "title": "DeepSeek · 测试余额",
+      "subtitle": "合成测试账户",
+      "state": "ok",
+      "source": "合成测试数据",
+      "message": "测试用量",
+      "collectedAt": "2025-01-04T12:00:00Z",
+      "week": null,
+      "short": null,
+      "weekReset": null,
+      "shortReset": null,
+      "resetAt": null,
+      "balance": 12,
+      "currency": "CNY",
+      "available": true,
+      "quota": null,
+      "quotaLabel": null,
+      "history": {
+        "d7": [],
+        "h24": []
+      }
+    },
+    {
+      "key": "life:fixture",
+      "provider": "life",
+      "title": "工作台 · 测试额度",
+      "subtitle": "合成测试账户",
+      "state": "ok",
+      "source": "合成测试数据",
+      "message": "测试用量",
+      "collectedAt": "2025-01-04T12:00:00Z",
+      "week": null,
+      "short": null,
+      "weekReset": null,
+      "shortReset": null,
+      "resetAt": null,
+      "balance": null,
+      "currency": null,
+      "available": null,
+      "quota": 50,
+      "quotaLabel": "测试额度",
+      "history": {
+        "d7": [],
+        "h24": []
+      }
+    }
+  ]
+}
